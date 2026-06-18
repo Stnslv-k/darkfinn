@@ -1,0 +1,11 @@
+{
+  "name": "nordic-night-finn",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node scripts/check-manifest.mjs",
+    "package": "node scripts/build-release.mjs"
+  }
+}
