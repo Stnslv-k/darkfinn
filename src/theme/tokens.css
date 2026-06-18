@@ -1,0 +1,12 @@
+html[data-nordic-night="on"] {
+  color-scheme: dark;
+  --nn-bg: #0f1218;
+  --nn-surface: #171c24;
+  --nn-surface-elevated: #1d2430;
+  --nn-border: #2a3442;
+  --nn-text: #eef3fb;
+  --nn-text-muted: #aebbd0;
+  --nn-accent: #78a9ff;
+  --nn-accent-strong: #8db7ff;
+  --nn-focus: #9ec5ff;
+}

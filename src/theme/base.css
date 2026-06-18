@@ -1,0 +1,35 @@
+html[data-nordic-night="on"],
+html[data-nordic-night="on"] body {
+  background: var(--nn-bg) !important;
+  color: var(--nn-text) !important;
+}
+
+html[data-nordic-night="on"] body,
+html[data-nordic-night="on"] main,
+html[data-nordic-night="on"] section,
+html[data-nordic-night="on"] article,
+html[data-nordic-night="on"] aside,
+html[data-nordic-night="on"] nav,
+html[data-nordic-night="on"] header,
+html[data-nordic-night="on"] footer,
+html[data-nordic-night="on"] div {
+  border-color: var(--nn-border);
+}
+
+html[data-nordic-night="on"] a {
+  color: var(--nn-accent) !important;
+}
+
+html[data-nordic-night="on"] button,
+html[data-nordic-night="on"] input,
+html[data-nordic-night="on"] select,
+html[data-nordic-night="on"] textarea {
+  background: var(--nn-surface) !important;
+  color: var(--nn-text) !important;
+  border-color: var(--nn-border) !important;
+}
+
+html[data-nordic-night="on"] *:focus-visible {
+  outline: 2px solid var(--nn-focus) !important;
+  outline-offset: 2px;
+}

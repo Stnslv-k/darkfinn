@@ -1,0 +1,26 @@
+html[data-nordic-night="on"] img,
+html[data-nordic-night="on"] video,
+html[data-nordic-night="on"] canvas,
+html[data-nordic-night="on"] svg[role="img"] {
+  filter: none !important;
+}
+
+html[data-nordic-night="on"] header,
+html[data-nordic-night="on"] nav,
+html[data-nordic-night="on"] [role="dialog"],
+html[data-nordic-night="on"] [data-testid*="card"],
+html[data-nordic-night="on"] [class*="card"] {
+  background: var(--nn-surface) !important;
+  color: var(--nn-text) !important;
+}
+
+html[data-nordic-night="on"] [class*="price"],
+html[data-nordic-night="on"] [data-testid*="price"] {
+  color: var(--nn-text) !important;
+}
+
+html[data-nordic-night="on"] [aria-pressed="true"],
+html[data-nordic-night="on"] button:hover,
+html[data-nordic-night="on"] a:hover {
+  color: var(--nn-accent-strong) !important;
+}
