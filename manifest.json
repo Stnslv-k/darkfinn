@@ -12,5 +12,11 @@
   "action": {
     "default_title": "Nordic Night for FINN.no",
     "default_popup": "src/popup/popup.html"
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
   }
 }
