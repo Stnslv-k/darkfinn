@@ -1,6 +1,6 @@
 import { getFinnScopeKey, isSupportedFinnUrl } from '../shared/site-scope.js';
 import { STORAGE_KEY, readScopeEnabled, writeScopeEnabled } from '../shared/storage.js';
-import { syncThemeForTab } from './theme-controller.js';
+import { applyThemeToFrame, syncThemeForTab } from './theme-controller.js';
 
 async function getStoredEnabled() {
   const snapshot = await chrome.storage.local.get(STORAGE_KEY);
@@ -11,6 +11,11 @@ async function setStoredEnabled(enabled) {
   const snapshot = await chrome.storage.local.get(STORAGE_KEY);
   const nextState = writeScopeEnabled(snapshot, getFinnScopeKey(), enabled);
   await chrome.storage.local.set(nextState);
+}
+
+async function syncStoredThemeForTab(tab) {
+  const enabled = await getStoredEnabled();
+  await syncThemeForTab(tab, enabled);
 }
 
 async function getActiveTab() {
@@ -59,14 +64,25 @@ chrome.tabs.onUpdated.addListener(async (_tabId, changeInfo, tab) => {
     return;
   }
 
-  const enabled = await getStoredEnabled();
-  await syncThemeForTab(tab, enabled);
+  await syncStoredThemeForTab(tab);
 });
 
 chrome.tabs.onActivated.addListener(async () => {
-  const enabled = await getStoredEnabled();
   const tab = await getActiveTab();
   if (tab) {
-    await syncThemeForTab(tab, enabled);
+    await syncStoredThemeForTab(tab);
   }
+});
+
+chrome.webNavigation.onCompleted.addListener(async (details) => {
+  if (details.frameId === 0 || !isSupportedFinnUrl(details.url)) {
+    return;
+  }
+
+  const enabled = await getStoredEnabled();
+  if (!enabled) {
+    return;
+  }
+
+  await applyThemeToFrame(details.tabId, details.frameId);
 });

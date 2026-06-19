@@ -5,22 +5,43 @@ html[data-nordic-night="on"] svg[role="img"] {
   filter: none !important;
 }
 
-html[data-nordic-night="on"] header,
-html[data-nordic-night="on"] nav,
+html[data-nordic-night="on"] #frontpage-content,
+html[data-nordic-night="on"] [id$="-content"],
+html[data-nordic-night="on"] .page-container,
+html[data-nordic-night="on"] [class*="pageholder"] {
+  color: var(--w-s-color-text) !important;
+}
+
+html[data-nordic-night="on"] #vend-banner,
+html[data-nordic-night="on"] .data-controller-banner,
+html[data-nordic-night="on"] [style*="background-color: #EFE5E5"],
+html[data-nordic-night="on"] [style*="background-color:#EFE5E5"] {
+  background: var(--w-s-color-surface-elevated-200) !important;
+  color: var(--w-s-color-text) !important;
+}
+
 html[data-nordic-night="on"] [role="dialog"],
 html[data-nordic-night="on"] [data-testid*="card"],
-html[data-nordic-night="on"] [class*="card"] {
-  background: var(--nn-surface) !important;
-  color: var(--nn-text) !important;
+html[data-nordic-night="on"] [class*="card"],
+html[data-nordic-night="on"] [class*="Card"] {
+  color: var(--w-s-color-text) !important;
+  border-color: var(--w-s-color-border) !important;
 }
 
 html[data-nordic-night="on"] [class*="price"],
-html[data-nordic-night="on"] [data-testid*="price"] {
-  color: var(--nn-text) !important;
+html[data-nordic-night="on"] [data-testid*="price"],
+html[data-nordic-night="on"] [class*="title"],
+html[data-nordic-night="on"] [class*="Title"] {
+  color: var(--w-s-color-text) !important;
 }
 
 html[data-nordic-night="on"] [aria-pressed="true"],
 html[data-nordic-night="on"] button:hover,
 html[data-nordic-night="on"] a:hover {
   color: var(--nn-accent-strong) !important;
+}
+
+html[data-nordic-night="on"] [class*="shadow"],
+html[data-nordic-night="on"] [class*="Shadow"] {
+  box-shadow: var(--w-shadow-m) !important;
 }

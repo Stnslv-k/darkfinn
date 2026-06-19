@@ -6,6 +6,7 @@ import {
   REMOVE_ROOT_FILE,
   THEME_CSS_FILES,
   applyTheme,
+  applyThemeToFrame,
   removeTheme,
   syncThemeForTab,
 } from '../../src/background/theme-controller.js';
@@ -27,9 +28,9 @@ test('applyTheme injects the CSS files and then runs the root script', async () 
   await applyTheme(42, scripting);
 
   assert.deepEqual(calls, [
-    ['removeCSS', { target: { tabId: 42 }, files: THEME_CSS_FILES }],
-    ['insertCSS', { target: { tabId: 42 }, files: THEME_CSS_FILES }],
-    ['executeScript', { target: { tabId: 42 }, files: [APPLY_ROOT_FILE] }],
+    ['removeCSS', { target: { tabId: 42, allFrames: true }, files: THEME_CSS_FILES }],
+    ['insertCSS', { target: { tabId: 42, allFrames: true }, files: THEME_CSS_FILES }],
+    ['executeScript', { target: { tabId: 42, allFrames: true }, files: [APPLY_ROOT_FILE] }],
   ]);
 });
 
@@ -47,8 +48,31 @@ test('removeTheme removes CSS and then clears the root attribute', async () => {
   await removeTheme(9, scripting);
 
   assert.deepEqual(calls, [
-    ['removeCSS', { target: { tabId: 9 }, files: THEME_CSS_FILES }],
-    ['executeScript', { target: { tabId: 9 }, files: [REMOVE_ROOT_FILE] }],
+    ['removeCSS', { target: { tabId: 9, allFrames: true }, files: THEME_CSS_FILES }],
+    ['executeScript', { target: { tabId: 9, allFrames: true }, files: [REMOVE_ROOT_FILE] }],
+  ]);
+});
+
+test('applyThemeToFrame injects the theme only into the requested frame', async () => {
+  const calls = [];
+  const scripting = {
+    removeCSS: async (payload) => {
+      calls.push(['removeCSS', payload]);
+    },
+    insertCSS: async (payload) => {
+      calls.push(['insertCSS', payload]);
+    },
+    executeScript: async (payload) => {
+      calls.push(['executeScript', payload]);
+    },
+  };
+
+  await applyThemeToFrame(12, 7, scripting);
+
+  assert.deepEqual(calls, [
+    ['removeCSS', { target: { tabId: 12, frameIds: [7] }, files: THEME_CSS_FILES }],
+    ['insertCSS', { target: { tabId: 12, frameIds: [7] }, files: THEME_CSS_FILES }],
+    ['executeScript', { target: { tabId: 12, frameIds: [7] }, files: [APPLY_ROOT_FILE] }],
   ]);
 });
 

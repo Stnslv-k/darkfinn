@@ -9,33 +9,45 @@ export const THEME_CSS_FILES = [
 export const APPLY_ROOT_FILE = 'src/content/apply-theme-root.js';
 export const REMOVE_ROOT_FILE = 'src/content/remove-theme-root.js';
 
-export async function applyTheme(tabId, scripting = chrome.scripting) {
+async function applyThemeToTarget(target, scripting = chrome.scripting) {
   await scripting.removeCSS({
-    target: { tabId },
+    target,
     files: THEME_CSS_FILES,
   }).catch(() => {});
 
   await scripting.insertCSS({
-    target: { tabId },
+    target,
     files: THEME_CSS_FILES,
   });
 
   await scripting.executeScript({
-    target: { tabId },
+    target,
     files: [APPLY_ROOT_FILE],
   });
 }
 
-export async function removeTheme(tabId, scripting = chrome.scripting) {
+async function removeThemeFromTarget(target, scripting = chrome.scripting) {
   await scripting.removeCSS({
-    target: { tabId },
+    target,
     files: THEME_CSS_FILES,
   }).catch(() => {});
 
   await scripting.executeScript({
-    target: { tabId },
+    target,
     files: [REMOVE_ROOT_FILE],
   });
+}
+
+export async function applyTheme(tabId, scripting = chrome.scripting) {
+  await applyThemeToTarget({ tabId, allFrames: true }, scripting);
+}
+
+export async function applyThemeToFrame(tabId, frameId, scripting = chrome.scripting) {
+  await applyThemeToTarget({ tabId, frameIds: [frameId] }, scripting);
+}
+
+export async function removeTheme(tabId, scripting = chrome.scripting) {
+  await removeThemeFromTarget({ tabId, allFrames: true }, scripting);
 }
 
 export async function syncThemeForTab(tab, enabled, scripting = chrome.scripting) {

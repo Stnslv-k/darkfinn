@@ -1,7 +1,11 @@
 html[data-nordic-night="on"],
 html[data-nordic-night="on"] body {
-  background: var(--nn-bg) !important;
-  color: var(--nn-text) !important;
+  background: var(--nn-canvas) !important;
+  color: var(--w-s-color-text) !important;
+}
+
+html[data-nordic-night="on"] body {
+  min-height: 100vh;
 }
 
 html[data-nordic-night="on"] body,
@@ -12,24 +16,37 @@ html[data-nordic-night="on"] aside,
 html[data-nordic-night="on"] nav,
 html[data-nordic-night="on"] header,
 html[data-nordic-night="on"] footer,
-html[data-nordic-night="on"] div {
-  border-color: var(--nn-border);
+html[data-nordic-night="on"] form,
+html[data-nordic-night="on"] fieldset {
+  border-color: var(--w-s-color-border);
+  color: var(--w-s-color-text);
 }
 
 html[data-nordic-night="on"] a {
-  color: var(--nn-accent) !important;
+  color: var(--w-s-color-text-link) !important;
 }
 
 html[data-nordic-night="on"] button,
+html[data-nordic-night="on"] [role="button"],
 html[data-nordic-night="on"] input,
 html[data-nordic-night="on"] select,
 html[data-nordic-night="on"] textarea {
-  background: var(--nn-surface) !important;
-  color: var(--nn-text) !important;
-  border-color: var(--nn-border) !important;
+  background: var(--w-s-color-surface-elevated-100) !important;
+  color: var(--w-s-color-text) !important;
+  border-color: var(--w-s-color-border) !important;
+}
+
+html[data-nordic-night="on"] input::placeholder,
+html[data-nordic-night="on"] textarea::placeholder {
+  color: var(--w-s-color-text-placeholder) !important;
 }
 
 html[data-nordic-night="on"] *:focus-visible {
-  outline: 2px solid var(--nn-focus) !important;
+  outline: 2px solid var(--w-s-color-border-focus) !important;
   outline-offset: 2px;
+}
+
+html[data-nordic-night="on"] *::selection {
+  background: rgba(125, 184, 255, 0.24);
+  color: var(--w-s-color-text);
 }
