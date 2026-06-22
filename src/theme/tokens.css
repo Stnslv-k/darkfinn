@@ -35,12 +35,15 @@ html[data-nordic-night="on"] {
   --w-s-color-background-subtle: var(--nn-surface-1);
   --w-s-color-background-subtle-hover: var(--nn-surface-2);
   --w-s-color-background-subtle-active: var(--nn-surface-3);
-  --w-s-color-background-selected: rgba(125, 184, 255, 0.16);
-  --w-s-color-background-selected-hover: rgba(125, 184, 255, 0.22);
-  --w-s-color-background-selected-active: rgba(125, 184, 255, 0.3);
+  --w-s-color-background-selected: #243246;
+  --w-s-color-background-selected-hover: #2b3b52;
+  --w-s-color-background-selected-active: #334661;
   --w-s-color-background-disabled: #27303b;
   --w-s-color-background-disabled-subtle: #1a2028;
   --w-s-color-background-inverted: #060b11;
+  --w-s-color-background-primary-subtle: #17324b;
+  --w-s-color-background-primary-subtle-hover: #1d3d5d;
+  --w-s-color-background-primary-subtle-active: #254a70;
   --w-s-color-background-primary: #2f79d8;
   --w-s-color-background-primary-hover: #4187e3;
   --w-s-color-background-primary-active: #2368c4;
@@ -80,6 +83,9 @@ html[data-nordic-night="on"] {
   --w-s-color-border-selected: #6eaefe;
   --w-s-color-border-selected-hover: #93c5ff;
   --w-s-color-border-selected-active: #5e9cec;
+  --w-s-color-border-primary-subtle: #2e5e8d;
+  --w-s-color-border-primary-subtle-hover: #3c73aa;
+  --w-s-color-border-primary-subtle-active: #4a87c4;
   --w-s-color-border-primary: #4e9bff;
   --w-s-color-border-primary-hover: #71b0ff;
   --w-s-color-border-primary-active: #3f87e5;

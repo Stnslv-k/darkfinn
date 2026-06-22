@@ -19,9 +19,16 @@ test('theme tokens override FINN Warp semantic colors for dark surfaces', async 
 
   for (const variableName of [
     '--w-s-color-background',
+    '--w-s-color-background-primary-subtle',
+    '--w-s-color-background-primary-subtle-hover',
+    '--w-s-color-background-primary-subtle-active',
+    '--w-s-color-background-selected',
     '--w-s-color-surface-elevated-100',
     '--w-s-color-surface-elevated-200',
     '--w-s-color-border',
+    '--w-s-color-border-primary-subtle',
+    '--w-s-color-border-primary-subtle-hover',
+    '--w-s-color-border-primary-subtle-active',
     '--w-s-color-text',
     '--w-s-color-text-subtle',
     '--w-s-color-icon',
