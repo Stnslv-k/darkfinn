@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nordic Night for FINN.no Privacy Policy</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b111b;
+        --panel: #111b28;
+        --line: #243348;
+        --text: #e7eef8;
+        --muted: #9eb0c7;
+        --accent: #5cbcff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(92, 188, 255, 0.16), transparent 32%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      main {
+        width: min(760px, calc(100% - 32px));
+        margin: 48px auto;
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(17, 27, 40, 0.92);
+      }
+
+      h1,
+      h2 {
+        margin: 0 0 16px;
+        line-height: 1.15;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        margin-top: 28px;
+        font-size: 1.1rem;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      .meta {
+        margin-top: 12px;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Nordic Night for FINN.no</p>
+
+      <h2>Overview</h2>
+      <p>
+        Nordic Night for FINN.no is a Chrome extension that applies a dark theme to pages on
+        <code>finn.no</code>.
+      </p>
+
+      <h2>Data Collection</h2>
+      <p>
+        The extension does not collect, transmit, sell, or share personal data.
+      </p>
+
+      <h2>Local Storage</h2>
+      <p>
+        The extension stores one local setting in Chrome extension storage: whether the dark theme
+        is enabled for supported FINN pages. This setting stays in the user's browser and is used
+        only to remember the user's preference.
+      </p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><code>storage</code> is used to remember whether the theme is enabled.</li>
+        <li><code>scripting</code> is used to register bundled local theme files.</li>
+        <li><code>https://*.finn.no/*</code> access is limited to FINN pages where the theme runs.</li>
+      </ul>
+
+      <h2>Remote Code</h2>
+      <p>
+        The extension does not inject remote code. Theme assets and scripts are bundled in the
+        extension package.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Publish this file through your public project site or GitHub Pages and add the resulting
+        URL to the Chrome Web Store listing.
+      </p>
+    </main>
+  </body>
+</html>

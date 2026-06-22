@@ -6,6 +6,9 @@
   "scripts": {
     "test": "node --test",
     "check": "node --test && node scripts/check-manifest.mjs",
-    "package": "node scripts/build-release.mjs"
+    "render:store-assets": "node scripts/render-store-assets.mjs",
+    "package": "node scripts/build-release.mjs",
+    "package:zip": "node scripts/zip-release.mjs",
+    "release": "npm run check && npm run package && npm run package:zip"
   }
 }
