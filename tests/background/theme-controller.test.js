@@ -4,11 +4,15 @@ import assert from 'node:assert/strict';
 import {
   APPLY_ROOT_FILE,
   REMOVE_ROOT_FILE,
+  THEME_CONTENT_SCRIPT_ID,
+  THEME_CONTENT_SCRIPT_MATCHES,
   THEME_CSS_FILES,
   applyTheme,
   applyThemeToFrame,
+  registerThemeContentScripts,
   removeTheme,
   syncThemeForTab,
+  unregisterThemeContentScripts,
 } from '../../src/background/theme-controller.js';
 
 test('applyTheme injects the CSS files and then runs the root script', async () => {
@@ -73,6 +77,53 @@ test('applyThemeToFrame injects the theme only into the requested frame', async 
     ['removeCSS', { target: { tabId: 12, frameIds: [7] }, files: THEME_CSS_FILES }],
     ['insertCSS', { target: { tabId: 12, frameIds: [7] }, files: THEME_CSS_FILES }],
     ['executeScript', { target: { tabId: 12, frameIds: [7] }, files: [APPLY_ROOT_FILE] }],
+  ]);
+});
+
+test('registerThemeContentScripts registers document_start scripts for finn.no', async () => {
+  const calls = [];
+  const scripting = {
+    unregisterContentScripts: async (payload) => {
+      calls.push(['unregisterContentScripts', payload]);
+    },
+    registerContentScripts: async (payload) => {
+      calls.push(['registerContentScripts', payload]);
+    },
+  };
+
+  await registerThemeContentScripts(scripting);
+
+  assert.deepEqual(calls, [
+    ['unregisterContentScripts', { ids: [THEME_CONTENT_SCRIPT_ID] }],
+    [
+      'registerContentScripts',
+      [
+        {
+          id: THEME_CONTENT_SCRIPT_ID,
+          matches: THEME_CONTENT_SCRIPT_MATCHES,
+          css: THEME_CSS_FILES,
+          js: [APPLY_ROOT_FILE],
+          allFrames: true,
+          persistAcrossSessions: true,
+          runAt: 'document_start',
+        },
+      ],
+    ],
+  ]);
+});
+
+test('unregisterThemeContentScripts removes the declarative theme script', async () => {
+  const calls = [];
+  const scripting = {
+    unregisterContentScripts: async (payload) => {
+      calls.push(['unregisterContentScripts', payload]);
+    },
+  };
+
+  await unregisterThemeContentScripts(scripting);
+
+  assert.deepEqual(calls, [
+    ['unregisterContentScripts', { ids: [THEME_CONTENT_SCRIPT_ID] }],
   ]);
 });
 

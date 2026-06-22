@@ -3,7 +3,7 @@
   "name": "Nordic Night for FINN.no",
   "description": "Unofficial dark theme extension for finn.no.",
   "version": "0.1.0",
-  "permissions": ["storage", "scripting", "webNavigation"],
+  "permissions": ["storage", "scripting"],
   "host_permissions": ["https://*.finn.no/*"],
   "background": {
     "service_worker": "src/background/service-worker.js",

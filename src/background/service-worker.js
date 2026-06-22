@@ -1,6 +1,10 @@
 import { getFinnScopeKey, isSupportedFinnUrl } from '../shared/site-scope.js';
 import { STORAGE_KEY, readScopeEnabled, writeScopeEnabled } from '../shared/storage.js';
-import { applyThemeToFrame, syncThemeForTab } from './theme-controller.js';
+import {
+  registerThemeContentScripts,
+  syncThemeForTab,
+  unregisterThemeContentScripts,
+} from './theme-controller.js';
 
 async function getStoredEnabled() {
   const snapshot = await chrome.storage.local.get(STORAGE_KEY);
@@ -13,11 +17,6 @@ async function setStoredEnabled(enabled) {
   await chrome.storage.local.set(nextState);
 }
 
-async function syncStoredThemeForTab(tab) {
-  const enabled = await getStoredEnabled();
-  await syncThemeForTab(tab, enabled);
-}
-
 async function getActiveTab() {
   const [tab] = await chrome.tabs.query({
     active: true,
@@ -25,6 +24,25 @@ async function getActiveTab() {
   });
 
   return tab ?? null;
+}
+
+async function getOpenFinnTabs() {
+  const tabs = await chrome.tabs.query({});
+  return tabs.filter((tab) => isSupportedFinnUrl(tab.url ?? tab.pendingUrl ?? ''));
+}
+
+async function syncDeclarativeThemeRegistration(enabled) {
+  if (enabled) {
+    await registerThemeContentScripts();
+    return;
+  }
+
+  await unregisterThemeContentScripts();
+}
+
+async function syncOpenFinnTabs(enabled) {
+  const tabs = await getOpenFinnTabs();
+  await Promise.all(tabs.map((tab) => syncThemeForTab(tab, enabled)));
 }
 
 async function buildPopupState() {
@@ -47,11 +65,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     }
 
     if (message?.type === 'popup:set-enabled') {
-      await setStoredEnabled(Boolean(message.enabled));
-      const tab = await getActiveTab();
-      if (tab) {
-        await syncThemeForTab(tab, Boolean(message.enabled));
-      }
+      const enabled = Boolean(message.enabled);
+      await setStoredEnabled(enabled);
+      await syncDeclarativeThemeRegistration(enabled);
+      await syncOpenFinnTabs(enabled);
       sendResponse(await buildPopupState());
     }
   })();
@@ -59,30 +76,16 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   return true;
 });
 
-chrome.tabs.onUpdated.addListener(async (_tabId, changeInfo, tab) => {
-  if (changeInfo.status !== 'complete') {
-    return;
-  }
+async function restoreThemeRegistration() {
+  await syncDeclarativeThemeRegistration(await getStoredEnabled());
+}
 
-  await syncStoredThemeForTab(tab);
+chrome.runtime.onInstalled.addListener(() => {
+  void restoreThemeRegistration();
 });
 
-chrome.tabs.onActivated.addListener(async () => {
-  const tab = await getActiveTab();
-  if (tab) {
-    await syncStoredThemeForTab(tab);
-  }
+chrome.runtime.onStartup.addListener(() => {
+  void restoreThemeRegistration();
 });
 
-chrome.webNavigation.onCompleted.addListener(async (details) => {
-  if (details.frameId === 0 || !isSupportedFinnUrl(details.url)) {
-    return;
-  }
-
-  const enabled = await getStoredEnabled();
-  if (!enabled) {
-    return;
-  }
-
-  await applyThemeToFrame(details.tabId, details.frameId);
-});
+void restoreThemeRegistration();

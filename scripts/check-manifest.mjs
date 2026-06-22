@@ -4,7 +4,7 @@ import { access, readFile } from 'node:fs/promises';
 const manifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'));
 
 assert.equal(manifest.manifest_version, 3);
-assert.deepEqual(manifest.permissions, ['storage', 'scripting', 'webNavigation']);
+assert.deepEqual(manifest.permissions, ['storage', 'scripting']);
 assert.deepEqual(manifest.host_permissions, ['https://*.finn.no/*']);
 assert.equal(manifest.background.service_worker, 'src/background/service-worker.js');
 assert.equal(manifest.action.default_popup, 'src/popup/popup.html');
