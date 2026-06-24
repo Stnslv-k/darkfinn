@@ -26,7 +26,7 @@ export async function generateLocales() {
   const overrides = await readJson(new URL('../content/locales/overrides.json', import.meta.url));
 
   for (const locale of config.locales) {
-    const localizedSource = { ...source, ...(overrides[locale] ?? {}) };
+    const localizedSource = { ...source, ...((overrides[locale] ?? {}).extension ?? {}) };
     const messages = Object.fromEntries(
       Object.entries(localizedSource).map(([key, message]) => [key, normalizeMessageDescriptor(message)]),
     );

@@ -1,26 +1,38 @@
 {
   "no": {
-    "extDescription": "Morkt tema for FINN.no med en enkel av- og pa-bryter.",
-    "popupTitle": "FINN morkt tema",
-    "statusUnsupported": "Apne en finn.no-side for a bruke Nordic Night.",
-    "shortDescription": "Morkt tema for FINN.no med en enkel av- og pa-bryter.",
-    "privacySummary": "Lagrer bare en lokal av- og pa-innstilling i Chrome.",
-    "supportSummary": "Bruk GitHub Pages for support og personvern."
+    "extension": {
+      "extDescription": "Morkt tema for FINN.no med en enkel av- og pa-bryter.",
+      "popupTitle": "FINN morkt tema",
+      "statusUnsupported": "Apne en finn.no-side for a bruke Nordic Night."
+    },
+    "store": {
+      "shortDescription": "Morkt tema for FINN.no med en enkel av- og pa-bryter.",
+      "privacySummary": "Lagrer bare en lokal av- og pa-innstilling i Chrome.",
+      "supportSummary": "Bruk GitHub Pages for support og personvern."
+    }
   },
   "de": {
-    "extDescription": "Dunkles Thema fur FINN.no mit einem einfachen Ein- und Ausschalter.",
-    "popupTitle": "FINN dunkles Thema",
-    "statusUnsupported": "Offne eine finn.no-Seite, um Nordic Night zu nutzen.",
-    "shortDescription": "Dunkles Thema fur FINN.no mit einem einfachen Ein- und Ausschalter.",
-    "privacySummary": "Speichert nur eine lokale Ein- und Aus-Einstellung in Chrome.",
-    "supportSummary": "Support- und Datenschutzseiten laufen uber GitHub Pages."
+    "extension": {
+      "extDescription": "Dunkles Thema fur FINN.no mit einem einfachen Ein- und Ausschalter.",
+      "popupTitle": "FINN dunkles Thema",
+      "statusUnsupported": "Offne eine finn.no-Seite, um Nordic Night zu nutzen."
+    },
+    "store": {
+      "shortDescription": "Dunkles Thema fur FINN.no mit einem einfachen Ein- und Ausschalter.",
+      "privacySummary": "Speichert nur eine lokale Ein- und Aus-Einstellung in Chrome.",
+      "supportSummary": "Support- und Datenschutzseiten laufen uber GitHub Pages."
+    }
   },
   "ru": {
-    "extDescription": "Temnaya tema dlya FINN.no s prostym perekluchatelem vklyucheniya i vyklyucheniya.",
-    "popupTitle": "Temnaya tema FINN",
-    "statusUnsupported": "Otkroyte stranitsu finn.no, chtoby ispolzovat Nordic Night.",
-    "shortDescription": "Temnaya tema dlya FINN.no s prostym perekluchatelem.",
-    "privacySummary": "Sokhranyaet tolko lokalnuyu nastroyku vklyucheno i vyklyucheno v Chrome.",
-    "supportSummary": "Stranitsy podderzhki i konfidentsialnosti publikuyutsya cherez GitHub Pages."
+    "extension": {
+      "extDescription": "Temnaya tema dlya FINN.no s prostym perekluchatelem vklyucheniya i vyklyucheniya.",
+      "popupTitle": "Temnaya tema FINN",
+      "statusUnsupported": "Otkroyte stranitsu finn.no, chtoby ispolzovat Nordic Night."
+    },
+    "store": {
+      "shortDescription": "Temnaya tema dlya FINN.no s prostym perekluchatelem.",
+      "privacySummary": "Sokhranyaet tolko lokalnuyu nastroyku vklyucheno i vyklyucheno v Chrome.",
+      "supportSummary": "Stranitsy podderzhki i konfidentsialnosti publikuyutsya cherez GitHub Pages."
+    }
   }
 }

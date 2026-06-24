@@ -17,29 +17,99 @@ function validateMessage(locale, key, descriptor, missing) {
   }
 }
 
-function validateListing(locale, key, value, missing) {
-  if (key === 'locale') {
-    if (value !== locale) {
-      missing.push(`${locale}:listing:${key}`);
+function inferSchema(value) {
+  if (typeof value === 'string') {
+    return { kind: 'string' };
+  }
+
+  if (typeof value === 'number') {
+    return { kind: 'number' };
+  }
+
+  if (typeof value === 'boolean') {
+    return { kind: 'boolean' };
+  }
+
+  if (Array.isArray(value)) {
+    return {
+      kind: 'array',
+      item: value.length > 0 ? inferSchema(value[0]) : { kind: 'string' },
+    };
+  }
+
+  if (value && typeof value === 'object') {
+    return {
+      kind: 'object',
+      fields: Object.fromEntries(Object.entries(value).map(([key, child]) => [key, inferSchema(child)])),
+    };
+  }
+
+  return { kind: 'null' };
+}
+
+function buildListingSchema(sourceListing) {
+  return inferSchema(sourceListing);
+}
+
+function validateSchemaValue(locale, path, schema, value, missing) {
+  if (schema.kind === 'string') {
+    if (!isNonEmptyString(value)) {
+      missing.push(`${locale}:listing:${path}`);
     }
 
     return;
   }
 
-  if (isNonEmptyArray(value)) {
+  if (schema.kind === 'number') {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      missing.push(`${locale}:listing:${path}`);
+    }
+
     return;
   }
 
-  if (isNonEmptyString(value)) {
+  if (schema.kind === 'boolean') {
+    if (typeof value !== 'boolean') {
+      missing.push(`${locale}:listing:${path}`);
+    }
+
     return;
   }
 
-  if (value === 0 || value === false) {
+  if (schema.kind === 'array') {
+    if (!Array.isArray(value) || value.length === 0) {
+      missing.push(`${locale}:listing:${path}`);
+      return;
+    }
+
+    for (const [index, item] of value.entries()) {
+      validateSchemaValue(locale, `${path}[${index}]`, schema.item, item, missing);
+    }
+
     return;
   }
 
-  if (value == null) {
-    missing.push(`${locale}:listing:${key}`);
+  if (schema.kind === 'object') {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      missing.push(`${locale}:listing:${path}`);
+      return;
+    }
+
+    for (const [key, childSchema] of Object.entries(schema.fields)) {
+      validateSchemaValue(locale, path ? `${path}.${key}` : key, childSchema, value[key], missing);
+    }
+
+    for (const key of Object.keys(value)) {
+      if (!(key in schema.fields)) {
+        missing.push(`${locale}:listing:${path ? `${path}.` : ''}${key}`);
+      }
+    }
+
+    return;
+  }
+
+  if (value != null) {
+    missing.push(`${locale}:listing:${path}`);
   }
 }
 
@@ -48,7 +118,7 @@ export async function validateLocales() {
   const sourceMessages = await readJson(new URL('../content/source/extension-messages.json', import.meta.url));
   const sourceListing = await readJson(new URL('../content/source/store-listing.json', import.meta.url));
   const requiredMessageKeys = Object.keys(sourceMessages);
-  const requiredListingKeys = [...Object.keys(sourceListing), 'locale'];
+  const listingSchema = buildListingSchema(sourceListing);
   const missing = [];
 
   for (const locale of config.locales) {
@@ -59,8 +129,23 @@ export async function validateLocales() {
       validateMessage(locale, key, messages[key], missing);
     }
 
-    for (const key of requiredListingKeys) {
-      validateListing(locale, key, listing[key], missing);
+    if (listing.locale !== locale) {
+      missing.push(`${locale}:listing:locale`);
+    }
+
+    if (!listing || typeof listing !== 'object' || Array.isArray(listing)) {
+      missing.push(`${locale}:listing:root`);
+      continue;
+    }
+
+    for (const [key, schema] of Object.entries(listingSchema.fields)) {
+      validateSchemaValue(locale, key, schema, listing[key], missing);
+    }
+
+    for (const key of Object.keys(listing)) {
+      if (key !== 'locale' && !(key in listingSchema.fields)) {
+        missing.push(`${locale}:listing:${key}`);
+      }
     }
   }
 

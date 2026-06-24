@@ -11,7 +11,7 @@ export async function generateStoreContent() {
 
   for (const locale of config.locales) {
     const targetDir = new URL(`../docs/store-locales/${locale}/`, import.meta.url);
-    const localizedListing = { ...source, ...(overrides[locale] ?? {}) };
+    const localizedListing = { ...source, ...((overrides[locale] ?? {}).store ?? {}) };
     await mkdir(targetDir, { recursive: true });
     await writeJson(new URL('listing.json', targetDir), { locale, ...localizedListing });
   }
