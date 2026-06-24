@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "check": "node --test && node scripts/check-manifest.mjs",
+    "test": "node --test --test-concurrency=1",
+    "check": "node --test --test-concurrency=1 && node scripts/check-manifest.mjs && npm run generate:locales && npm run generate:store && node scripts/validate-locales.mjs",
     "generate:locales": "node scripts/generate-locales.mjs",
     "generate:store": "node scripts/generate-store-content.mjs",
+    "validate:locales": "node scripts/validate-locales.mjs",
     "render:store-assets": "node scripts/render-store-assets.mjs",
     "package": "node scripts/build-release.mjs",
     "package:zip": "node scripts/zip-release.mjs",
