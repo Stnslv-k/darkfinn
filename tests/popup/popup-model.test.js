@@ -9,7 +9,7 @@ test('derivePopupState disables the toggle outside finn.no', () => {
     {
       checked: false,
       disabled: true,
-      statusText: 'Open a finn.no page to use Nordic Night.',
+      statusKey: 'statusUnsupported',
       supported: false,
     },
   );
@@ -21,7 +21,7 @@ test('derivePopupState reports enabled state on supported pages', () => {
     {
       checked: true,
       disabled: false,
-      statusText: 'Dark theme is on for FINN.',
+      statusKey: 'statusEnabled',
       supported: true,
     },
   );

@@ -5,7 +5,7 @@ export function derivePopupState({ url = '', enabled = false } = {}) {
     return {
       checked: false,
       disabled: true,
-      statusText: 'Open a finn.no page to use Nordic Night.',
+      statusKey: 'statusUnsupported',
       supported: false,
     };
   }
@@ -13,7 +13,7 @@ export function derivePopupState({ url = '', enabled = false } = {}) {
   return {
     checked: enabled,
     disabled: false,
-    statusText: enabled ? 'Dark theme is on for FINN.' : 'Dark theme is off for FINN.',
+    statusKey: enabled ? 'statusEnabled' : 'statusDisabled',
     supported: true,
   };
 }

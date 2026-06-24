@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Nordic Night for FINN.no",
-  "description": "Unofficial dark theme extension for finn.no.",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
   "version": "0.1.0",
   "permissions": ["storage", "scripting"],
   "host_permissions": ["https://*.finn.no/*"],
@@ -10,7 +11,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Nordic Night for FINN.no",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "src/popup/popup.html"
   },
   "icons": {
