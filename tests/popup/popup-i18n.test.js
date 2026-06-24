@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 function createNode(name) {
   return {
@@ -18,6 +19,14 @@ function createNode(name) {
 }
 
 test('popup js hydrates static copy and renders localized status text', async () => {
+  const html = await readFile(new URL('../../src/popup/popup.html', import.meta.url), 'utf8');
+
+  assert.match(html, /id="theme-toggle"/);
+  assert.match(html, /id="status"/);
+  for (const key of ['popupEyebrow', 'popupTitle', 'popupToggleLabel', 'statusChecking']) {
+    assert.match(html, new RegExp(`data-i18n="${key}"`));
+  }
+
   const previousDocument = globalThis.document;
   const previousChrome = globalThis.chrome;
 
