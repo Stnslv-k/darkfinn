@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --test",
     "check": "node --test && node scripts/check-manifest.mjs",
+    "generate:locales": "node scripts/generate-locales.mjs",
+    "generate:store": "node scripts/generate-store-content.mjs",
     "render:store-assets": "node scripts/render-store-assets.mjs",
     "package": "node scripts/build-release.mjs",
     "package:zip": "node scripts/zip-release.mjs",

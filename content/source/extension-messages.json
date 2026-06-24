@@ -1,0 +1,13 @@
+{
+  "extName": "Nordic Night for FINN.no",
+  "extDescription": "Dark mode for FINN.no with a simple on and off toggle.",
+  "actionTitle": "Nordic Night for FINN.no",
+  "popupEyebrow": "Nordic Night",
+  "popupTitle": "FINN dark theme",
+  "popupToggleLabel": "Theme",
+  "popupToggleAriaLabel": "Toggle dark theme for FINN",
+  "statusChecking": "Checking page support...",
+  "statusUnsupported": "Open a finn.no page to use Nordic Night.",
+  "statusEnabled": "Dark theme is on for FINN.",
+  "statusDisabled": "Dark theme is off for FINN."
+}

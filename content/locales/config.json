@@ -1,0 +1,24 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "no",
+    "sv",
+    "da",
+    "fi",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "nl",
+    "pt_BR",
+    "pl",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "tr",
+    "uk",
+    "ru"
+  ]
+}
