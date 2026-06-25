@@ -1,5 +1,9 @@
 # Store Listing
 
+Generated localized listing payloads live at `docs/store-locales/<locale>/listing.json`.
+Use those JSON files as the source of truth for the Chrome Web Store locale fields.
+The `keywords` array in each JSON file is internal guidance for writing strong search-facing copy. It is not a separate Chrome Web Store form field.
+
 ## Title
 
 Nordic Night for FINN.no
@@ -7,6 +11,8 @@ Nordic Night for FINN.no
 ## Short Description
 
 Nordic dark mode for finn.no with a simple on/off toggle.
+
+Keep the store summary concise and under the Chrome Web Store 132-character limit.
 
 ## Detailed Description
 
@@ -28,9 +34,15 @@ What it does not do:
 
 Accessibility
 
-## Language
+## Default Language
 
 English
+
+## Localized Assets
+
+- Store listing JSON per locale: `docs/store-locales/<locale>/listing.json`
+- Public privacy pages per locale: `docs/site/privacy/<locale>/index.html`
+- Public support pages per locale: `docs/site/support/<locale>/index.html`
 
 ## Screenshots
 
@@ -43,9 +55,17 @@ English
 - Small promo tile: `assets/store/store-small-promo-440x280.png`
 - Marquee promo tile: `assets/store/store-marquee-1400x560.png`
 
+The Chrome Web Store requires:
+
+- the 128x128 extension icon in the ZIP
+- at least one screenshot
+- one small promotional image
+
+The marquee image is optional, but it improves the chance of stronger placement in the store.
+
 ## Privacy Policy URL
 
-Publish `docs/privacy-policy.html` via GitHub Pages and use that public URL in the Web Store dashboard.
+Publish `docs/site/privacy/en/index.html` via GitHub Pages and use that public URL in the Web Store dashboard.
 
 ## Permission Justification
 
@@ -65,6 +85,6 @@ Publish `docs/privacy-policy.html` via GitHub Pages and use that public URL in t
 
 1. Confirm store screenshots and promo assets exist in `assets/store/`
 2. Confirm icon files exist at `assets/icons/icon-16.png`, `assets/icons/icon-32.png`, `assets/icons/icon-48.png`, and `assets/icons/icon-128.png`
-3. Publish `docs/privacy-policy.html` to a public URL
+3. Publish `docs/site/privacy/en/index.html` and `docs/site/support/en/index.html` to public URLs
 4. Run `npm run release`
 5. Upload `dist/nordic-night-finn-0.1.0.zip`

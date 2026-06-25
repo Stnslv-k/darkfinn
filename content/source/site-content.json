@@ -1,0 +1,17 @@
+{
+  "siteTitle": "Nordic Night for FINN.no",
+  "siteDescription": "Public support and privacy pages for the Nordic Night Chrome extension.",
+  "homeTitle": "Nordic Night public pages",
+  "homeIntro": "This site hosts the public privacy policy and support pages used for the Chrome Web Store listing.",
+  "privacyTitle": "Privacy Policy",
+  "supportTitle": "Support",
+  "privacyBody": [
+    "Nordic Night for FINN.no applies a dark theme to finn.no.",
+    "The extension does not collect, transmit, sell, or share personal data.",
+    "It stores only a local on and off preference in Chrome extension storage."
+  ],
+  "supportBody": [
+    "For support, use the repository issue tracker or the contact link you publish with the release.",
+    "The main product experience does not require account login."
+  ]
+}

@@ -4,14 +4,23 @@ import { readFile, rm, writeFile } from 'node:fs/promises';
 import { generateLocales } from '../../scripts/generate-locales.mjs';
 import { generateStoreContent } from '../../scripts/generate-store-content.mjs';
 
-test.beforeEach(async () => {
+async function clearGeneratedArtifacts() {
   await rm('_locales', { recursive: true, force: true });
   await rm('docs/store-locales', { recursive: true, force: true });
+}
+
+async function restoreGeneratedArtifacts() {
+  await clearGeneratedArtifacts();
+  await generateLocales();
+  await generateStoreContent();
+}
+
+test.beforeEach(async () => {
+  await clearGeneratedArtifacts();
 });
 
 test.afterEach(async () => {
-  await rm('_locales', { recursive: true, force: true });
-  await rm('docs/store-locales', { recursive: true, force: true });
+  await restoreGeneratedArtifacts();
 });
 
 test('all configured locales expose the full extension and listing key set', async () => {

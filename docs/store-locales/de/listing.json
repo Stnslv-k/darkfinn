@@ -1,0 +1,27 @@
+{
+  "locale": "de",
+  "title": "Nordic Night for FINN.no",
+  "shortDescription": "Dunkles Thema fur FINN.no mit einem einfachen Ein- und Ausschalter.",
+  "fullDescription": [
+    "Nordic Night for FINN.no adds a calm dark theme to finn.no.",
+    "It gives FINN a darker look, clearer contrast, and a simple toggle in the extension popup.",
+    "It remembers your setting, works only on FINN pages, collects no personal data, and does not inject remote code."
+  ],
+  "keywords": [
+    "dark mode",
+    "dark theme",
+    "night mode",
+    "FINN.no",
+    "marketplace",
+    "lower glare",
+    "cleaner contrast"
+  ],
+  "privacySummary": "Speichert nur eine lokale Ein- und Aus-Einstellung in Chrome.",
+  "supportSummary": "Support- und Datenschutzseiten laufen uber GitHub Pages.",
+  "testInstructions": [
+    "Open https://www.finn.no/.",
+    "Confirm the site loads in the Nordic Night dark theme.",
+    "Toggle the theme off and on from the popup.",
+    "Open https://www.finn.no/recommerce/forsale/item/462467938 and confirm the main content stays dark."
+  ]
+}

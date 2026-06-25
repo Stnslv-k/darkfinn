@@ -6,12 +6,14 @@
   "scripts": {
     "test": "node --test --test-concurrency=1",
     "check": "node --test --test-concurrency=1 && node scripts/check-manifest.mjs && npm run generate:locales && npm run generate:store && node scripts/validate-locales.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "generate:locales": "node scripts/generate-locales.mjs",
     "generate:store": "node scripts/generate-store-content.mjs",
+    "prepare:publish": "npm run generate:locales && npm run generate:store && npm run build:pages",
     "validate:locales": "node scripts/validate-locales.mjs",
     "render:store-assets": "node scripts/render-store-assets.mjs",
     "package": "node scripts/build-release.mjs",
     "package:zip": "node scripts/zip-release.mjs",
-    "release": "npm run check && npm run package && npm run package:zip"
+    "release": "npm run prepare:publish && npm run check && npm run package && npm run package:zip"
   }
 }

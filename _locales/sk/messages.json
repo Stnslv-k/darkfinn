@@ -1,0 +1,37 @@
+{
+  "extName": {
+    "message": "Nordic Night for FINN.no"
+  },
+  "extDescription": {
+    "message": "Dark mode for FINN.no with a simple on and off toggle.",
+    "description": "Chrome Web Store description and manifest description."
+  },
+  "actionTitle": {
+    "message": "Nordic Night for FINN.no"
+  },
+  "popupEyebrow": {
+    "message": "Nordic Night"
+  },
+  "popupTitle": {
+    "message": "FINN dark theme"
+  },
+  "popupToggleLabel": {
+    "message": "Theme"
+  },
+  "popupToggleAriaLabel": {
+    "message": "Toggle dark theme for FINN"
+  },
+  "statusChecking": {
+    "message": "Checking page support...",
+    "description": "Shown while the popup checks whether the current page is supported."
+  },
+  "statusUnsupported": {
+    "message": "Open a finn.no page to use Nordic Night."
+  },
+  "statusEnabled": {
+    "message": "Dark theme is on for FINN."
+  },
+  "statusDisabled": {
+    "message": "Dark theme is off for FINN."
+  }
+}

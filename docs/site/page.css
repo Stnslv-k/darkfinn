@@ -1,0 +1,159 @@
+:root {
+  color-scheme: dark;
+  --bg: #08111f;
+  --panel: rgba(15, 23, 42, 0.92);
+  --panel-edge: rgba(148, 163, 184, 0.18);
+  --text: #e5eefc;
+  --muted: #9fb2cf;
+  --accent: #54a3ff;
+  --accent-soft: rgba(84, 163, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(84, 163, 255, 0.18), transparent 32rem),
+    linear-gradient(180deg, #0b1628 0%, var(--bg) 58%, #050b13 100%);
+}
+
+a {
+  color: var(--accent);
+}
+
+.page {
+  width: min(100%, 56rem);
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.hero,
+.card,
+.locale-list {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.2);
+}
+
+.hero {
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.75rem;
+  line-height: 1.15;
+}
+
+.lede,
+.muted {
+  color: var(--muted);
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.card,
+.locale-list {
+  padding: 1.25rem;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(84, 163, 255, 0.3);
+  background: var(--accent-soft);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.locale-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.locale-table th,
+.locale-table td {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.locale-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.copy-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .locale-table,
+  .locale-table tbody,
+  .locale-table tr,
+  .locale-table td,
+  .locale-table th {
+    display: block;
+    width: 100%;
+  }
+
+  .locale-table thead {
+    display: none;
+  }
+
+  .locale-table td {
+    padding: 0.35rem 0;
+  }
+
+  .locale-table tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+}

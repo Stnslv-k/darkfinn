@@ -7,7 +7,7 @@ await rm(targetDir, { recursive: true, force: true });
 await mkdir(targetDir, { recursive: true });
 await mkdir(assetsDir, { recursive: true });
 
-for (const relativePath of ['manifest.json', 'src']) {
+for (const relativePath of ['manifest.json', 'src', '_locales']) {
   await cp(new URL(`../${relativePath}`, import.meta.url), new URL(relativePath, targetDir), {
     recursive: true,
   });
