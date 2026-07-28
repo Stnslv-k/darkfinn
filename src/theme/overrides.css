@@ -12,6 +12,25 @@ html[data-nordic-night="on"] [class*="pageholder"] {
   color: var(--w-s-color-text) !important;
 }
 
+/* FINN's delivery form renders option labels in nested elements that do not
+   inherit the page-level text color in dark mode. */
+html[data-nordic-night="on"] #tjt-ad-delivery-layout,
+html[data-nordic-night="on"] #tjt-ad-delivery-layout * {
+  color: var(--w-s-color-text) !important;
+}
+
+html[data-nordic-night="on"] #tjt-ad-delivery-layout [role="radio"],
+html[data-nordic-night="on"] #tjt-ad-delivery-layout [role="checkbox"] {
+  background: var(--w-s-color-surface-elevated-100) !important;
+  border-color: var(--w-s-color-border) !important;
+}
+
+html[data-nordic-night="on"] #tjt-ad-delivery-layout [aria-checked="true"],
+html[data-nordic-night="on"] #tjt-ad-delivery-layout [aria-selected="true"] {
+  background: var(--w-s-color-background-selected) !important;
+  border-color: var(--w-s-color-border-selected) !important;
+}
+
 html[data-nordic-night="on"] #vend-banner,
 html[data-nordic-night="on"] .data-controller-banner,
 html[data-nordic-night="on"] [style*="background-color: #EFE5E5"],

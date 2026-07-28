@@ -38,6 +38,14 @@ test('theme tokens override FINN Warp semantic colors for dark surfaces', async 
   }
 });
 
+test('delivery layout keeps FINN option content readable in dark mode', async () => {
+  const overrides = await readFile('src/theme/overrides.css', 'utf8');
+
+  assert.match(overrides, /#tjt-ad-delivery-layout/);
+  assert.match(overrides, /#tjt-ad-delivery-layout\s+\*/);
+  assert.match(overrides, /color:\s+var\(--w-s-color-text\)\s*!important/);
+});
+
 test('content scripts propagate theme variables into FINN shadow hosts', async () => {
   const [applyThemeRoot, removeThemeRoot] = await Promise.all([
     readFile('src/content/apply-theme-root.js', 'utf8'),
