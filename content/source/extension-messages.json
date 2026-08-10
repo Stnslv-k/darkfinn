@@ -1,21 +1,21 @@
 {
   "extName": {
-    "message": "Nordic Night for FINN.no"
+    "message": "Nordic Night for DBA.dk"
   },
   "extDescription": {
-    "message": "Dark mode for FINN.no with a simple on and off toggle.",
+    "message": "Dark mode for DBA.dk with a simple on and off toggle.",
     "description": "Chrome Web Store description and manifest description."
   },
-  "actionTitle": "Nordic Night for FINN.no",
+  "actionTitle": "Nordic Night for DBA.dk",
   "popupEyebrow": "Nordic Night",
-  "popupTitle": "FINN dark theme",
+  "popupTitle": "DBA dark theme",
   "popupToggleLabel": "Theme",
-  "popupToggleAriaLabel": "Toggle dark theme for FINN",
+  "popupToggleAriaLabel": "Toggle dark theme for DBA",
   "statusChecking": {
     "message": "Checking page support...",
     "description": "Shown while the popup checks whether the current page is supported."
   },
-  "statusUnsupported": "Open a finn.no page to use Nordic Night.",
-  "statusEnabled": "Dark theme is on for FINN.",
-  "statusDisabled": "Dark theme is off for FINN."
+  "statusUnsupported": "Open a dba.dk page to use Nordic Night.",
+  "statusEnabled": "Dark theme is on for DBA.",
+  "statusDisabled": "Dark theme is off for DBA."
 }

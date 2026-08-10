@@ -1,6 +1,6 @@
-# Nordic Night for FINN.no
+# Nordic Night for DBA.dk
 
-Unofficial dark theme extension for `finn.no`.
+Unofficial dark theme extension for `dba.dk`.
 
 ## Development
 

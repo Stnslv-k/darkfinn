@@ -12,7 +12,7 @@ html[data-nordic-night="on"] [class*="pageholder"] {
   color: var(--w-s-color-text) !important;
 }
 
-/* FINN's delivery form renders option labels in nested elements that do not
+/* DBA's delivery form renders option labels in nested elements that do not
    inherit the page-level text color in dark mode. */
 html[data-nordic-night="on"] #tjt-ad-delivery-layout,
 html[data-nordic-night="on"] #tjt-ad-delivery-layout * {

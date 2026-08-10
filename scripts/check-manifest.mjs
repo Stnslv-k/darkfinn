@@ -8,7 +8,7 @@ assert.equal(manifest.default_locale, 'en');
 assert.equal(manifest.name, '__MSG_extName__');
 assert.equal(manifest.description, '__MSG_extDescription__');
 assert.deepEqual(manifest.permissions, ['storage', 'scripting']);
-assert.deepEqual(manifest.host_permissions, ['https://*.finn.no/*']);
+assert.deepEqual(manifest.host_permissions, ['https://*.dba.dk/*']);
 assert.equal(manifest.background.service_worker, 'src/background/service-worker.js');
 assert.equal(manifest.action.default_title, '__MSG_actionTitle__');
 assert.equal(manifest.action.default_popup, 'src/popup/popup.html');

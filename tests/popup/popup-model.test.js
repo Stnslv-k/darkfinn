@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { derivePopupState } from '../../src/popup/popup-model.js';
 
-test('derivePopupState disables the toggle outside finn.no', () => {
+test('derivePopupState disables the toggle outside dba.dk', () => {
   assert.deepEqual(
     derivePopupState({ url: 'https://example.com/', enabled: false }),
     {
@@ -15,9 +15,9 @@ test('derivePopupState disables the toggle outside finn.no', () => {
   );
 });
 
-test('derivePopupState reports enabled state on supported pages', () => {
+test('derivePopupState reports enabled state on supported dba.dk pages', () => {
   assert.deepEqual(
-    derivePopupState({ url: 'https://www.finn.no/', enabled: true }),
+    derivePopupState({ url: 'https://www.dba.dk/', enabled: true }),
     {
       checked: true,
       disabled: false,

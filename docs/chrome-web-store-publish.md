@@ -4,8 +4,8 @@ This project is prepared for a first public Chrome Web Store submission.
 
 ## Local Release Artifact
 
-- Runtime package folder: `dist/nordic-night-finn/`
-- Upload archive: `dist/nordic-night-finn-0.1.0.zip`
+- Runtime package folder: `dist/nordic-night-dba/`
+- Upload archive: `dist/nordic-night-dba-<version>.zip`
 
 Build it with:
 
@@ -39,7 +39,7 @@ Use `docs/site/privacy/<locale>/index.html` and `docs/site/support/<locale>/inde
 
 Recommended answers in the Chrome Web Store privacy section:
 
-- Single purpose: apply a dark theme to `finn.no`
+- Single purpose: apply a dark theme to `dba.dk`
 - Is all code required for the single purpose: yes
 - Does the extension collect user data: no
 - Does the extension sell user data: no
@@ -63,10 +63,10 @@ Recommended for launch:
 Paste this into the dashboard test instructions field:
 
 ```text
-1. Open https://www.finn.no/.
+1. Open https://www.dba.dk/.
 2. Confirm the site loads in the Nordic Night dark theme.
 3. Click the extension action and toggle the theme off and on.
-4. Open https://www.finn.no/recommerce/forsale/item/462467938 and confirm the listing header, details card, and content surfaces remain dark.
+4. Open a DBA listing and, if available, the listing creation flow; confirm the header, details card, delivery options, and content surfaces remain dark.
 5. If a reviewer uses a logged-in account, open Messages and confirm the chat list, thread view, and sent/received bubbles stay dark.
 
 No credentials are required for the main experience. Logged-in flows are optional for deeper verification.
@@ -78,7 +78,7 @@ This tab is optional in the Chrome Web Store dashboard. It is still worth fillin
 
 1. Register a Chrome Web Store developer account.
 2. Complete account setup in the developer dashboard.
-3. Upload `dist/nordic-night-finn-0.1.0.zip`.
+3. Upload the generated `dist/nordic-night-dba-<version>.zip`.
 4. Complete store listing fields from `docs/store-locales/<locale>/listing.json` and upload the assets from `assets/store/`.
 5. Fill in the privacy section using the answers above.
 6. Set the support and privacy URLs to the generated GitHub Pages routes.

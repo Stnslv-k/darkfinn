@@ -1,4 +1,4 @@
-const FINN_HOST_PATTERN = /(^|\.)finn\.no$/i;
+const DBA_HOST_PATTERN = /(^|\.)dba\.dk$/i;
 
 export function normalizeUrl(rawUrl) {
   try {
@@ -8,11 +8,11 @@ export function normalizeUrl(rawUrl) {
   }
 }
 
-export function isSupportedFinnUrl(rawUrl) {
+export function isSupportedDbaUrl(rawUrl) {
   const url = normalizeUrl(rawUrl);
-  return Boolean(url && url.protocol === 'https:' && FINN_HOST_PATTERN.test(url.hostname));
+  return Boolean(url && url.protocol === 'https:' && DBA_HOST_PATTERN.test(url.hostname));
 }
 
-export function getFinnScopeKey() {
-  return 'finn.no';
+export function getDbaScopeKey() {
+  return 'dba.dk';
 }

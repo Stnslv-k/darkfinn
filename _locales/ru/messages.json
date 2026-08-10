@@ -1,36 +1,36 @@
 {
   "extName": {
-    "message": "Nordic Night for FINN.no"
+    "message": "Nordic Night for DBA.dk"
   },
   "extDescription": {
-    "message": "Temnaya tema dlya FINN.no s prostym perekluchatelem vklyucheniya i vyklyucheniya."
+    "message": "Temnaya tema dlya DBA.dk s prostym perekluchatelem vklyucheniya i vyklyucheniya."
   },
   "actionTitle": {
-    "message": "Nordic Night for FINN.no"
+    "message": "Nordic Night for DBA.dk"
   },
   "popupEyebrow": {
     "message": "Nordic Night"
   },
   "popupTitle": {
-    "message": "Temnaya tema FINN"
+    "message": "Temnaya tema DBA"
   },
   "popupToggleLabel": {
     "message": "Theme"
   },
   "popupToggleAriaLabel": {
-    "message": "Toggle dark theme for FINN"
+    "message": "Toggle dark theme for DBA"
   },
   "statusChecking": {
     "message": "Checking page support...",
     "description": "Shown while the popup checks whether the current page is supported."
   },
   "statusUnsupported": {
-    "message": "Otkroyte stranitsu finn.no, chtoby ispolzovat Nordic Night."
+    "message": "Otkroyte stranitsu dba.dk, chtoby ispolzovat Nordic Night."
   },
   "statusEnabled": {
-    "message": "Dark theme is on for FINN."
+    "message": "Dark theme is on for DBA."
   },
   "statusDisabled": {
-    "message": "Dark theme is off for FINN."
+    "message": "Dark theme is off for DBA."
   }
 }

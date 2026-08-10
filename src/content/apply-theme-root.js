@@ -187,7 +187,7 @@ function shouldMirrorThemeToHost(node) {
 
   return Boolean(
     node.shadowRoot.querySelector(
-      'link[href*="@warp-ds"], link[href*="assets.finn.no/pkg/"]',
+      'link[href*="@warp-ds"], link[href*="assets.finn.no/pkg/"], link[href*="assets.dba.dk/pkg/"]',
     ),
   );
 }

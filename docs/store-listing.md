@@ -6,29 +6,29 @@ The `keywords` array in each JSON file is internal guidance for writing strong s
 
 ## Title
 
-Nordic Night for FINN.no
+Nordic Night for DBA.dk
 
 ## Short Description
 
-Nordic dark mode for finn.no with a simple on/off toggle.
+Nordic dark mode for dba.dk with a simple on/off toggle.
 
 Keep the store summary concise and under the Chrome Web Store 132-character limit.
 
 ## Detailed Description
 
-Nordic Night for FINN.no adds a Nordic-inspired dark theme to `finn.no` with a simple popup toggle.
+Nordic Night for DBA.dk adds a Nordic-inspired dark theme to `dba.dk` with a simple popup toggle.
 
 What it does:
 
-- adds a dark theme to supported FINN pages
+- adds a dark theme to supported DBA pages
 - remembers your on/off choice
-- reapplies the theme on later FINN visits
+- reapplies the theme on later DBA visits
 
 What it does not do:
 
 - it does not collect personal data
 - it does not inject remote code
-- it is not affiliated with or endorsed by FINN.no
+- it is not affiliated with or endorsed by DBA.dk
 
 ## Category
 
@@ -71,14 +71,14 @@ Publish `docs/site/privacy/en/index.html` via GitHub Pages and use that public U
 
 - `storage`: saves the local on/off preference for the theme
 - `scripting`: registers and injects bundled local theme files
-- `https://*.finn.no/*`: limits theme application to supported FINN pages only
+- `https://*.dba.dk/*`: limits theme application to supported DBA pages only
 
 ## Test Instructions
 
-1. Open any page on `https://www.finn.no/`.
+1. Open any page on `https://www.dba.dk/`.
 2. Confirm the page renders in the Nordic Night dark theme on load.
 3. Open the extension popup and toggle the theme off and on.
-4. Visit a listing page such as `https://www.finn.no/recommerce/forsale/item/462467938`.
+4. Visit a DBA listing page and, if available, open the listing creation flow.
 5. If available, open logged-in messages and confirm chat bubbles, sidebars, and header surfaces stay dark.
 
 ## Publish Checklist
@@ -87,4 +87,4 @@ Publish `docs/site/privacy/en/index.html` via GitHub Pages and use that public U
 2. Confirm icon files exist at `assets/icons/icon-16.png`, `assets/icons/icon-32.png`, `assets/icons/icon-48.png`, and `assets/icons/icon-128.png`
 3. Publish `docs/site/privacy/en/index.html` and `docs/site/support/en/index.html` to public URLs
 4. Run `npm run release`
-5. Upload `dist/nordic-night-finn-0.1.0.zip`
+5. Upload the generated `dist/nordic-night-dba-<version>.zip`

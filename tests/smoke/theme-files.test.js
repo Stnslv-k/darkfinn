@@ -14,7 +14,7 @@ test('theme CSS files are gated by the nordic-night root attribute', async () =>
   assert.match(overrides, /html\[data-nordic-night="on"\]/);
 });
 
-test('theme tokens override FINN Warp semantic colors for dark surfaces', async () => {
+test('theme tokens override DBA Warp semantic colors for dark surfaces', async () => {
   const tokens = await readFile('src/theme/tokens.css', 'utf8');
 
   for (const variableName of [
@@ -38,7 +38,7 @@ test('theme tokens override FINN Warp semantic colors for dark surfaces', async 
   }
 });
 
-test('delivery layout keeps FINN option content readable in dark mode', async () => {
+test('delivery layout keeps DBA option content readable in dark mode', async () => {
   const overrides = await readFile('src/theme/overrides.css', 'utf8');
 
   assert.match(overrides, /#tjt-ad-delivery-layout/);
@@ -46,7 +46,7 @@ test('delivery layout keeps FINN option content readable in dark mode', async ()
   assert.match(overrides, /color:\s+var\(--w-s-color-text\)\s*!important/);
 });
 
-test('content scripts propagate theme variables into FINN shadow hosts', async () => {
+test('content scripts propagate theme variables into DBA shadow hosts', async () => {
   const [applyThemeRoot, removeThemeRoot] = await Promise.all([
     readFile('src/content/apply-theme-root.js', 'utf8'),
     readFile('src/content/remove-theme-root.js', 'utf8'),

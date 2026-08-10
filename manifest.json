@@ -3,9 +3,9 @@
   "default_locale": "en",
   "name": "__MSG_extName__",
   "description": "__MSG_extDescription__",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "permissions": ["storage", "scripting"],
-  "host_permissions": ["https://*.finn.no/*"],
+  "host_permissions": ["https://*.dba.dk/*"],
   "background": {
     "service_worker": "src/background/service-worker.js",
     "type": "module"

@@ -1,4 +1,4 @@
-import { isSupportedFinnUrl } from '../shared/site-scope.js';
+import { isSupportedDbaUrl } from '../shared/site-scope.js';
 
 export const THEME_CSS_FILES = [
   'src/theme/tokens.css',
@@ -8,8 +8,8 @@ export const THEME_CSS_FILES = [
 
 export const APPLY_ROOT_FILE = 'src/content/apply-theme-root.js';
 export const REMOVE_ROOT_FILE = 'src/content/remove-theme-root.js';
-export const THEME_CONTENT_SCRIPT_ID = 'nordic-night-finn-theme';
-export const THEME_CONTENT_SCRIPT_MATCHES = ['https://*.finn.no/*'];
+export const THEME_CONTENT_SCRIPT_ID = 'nordic-night-dba-theme';
+export const THEME_CONTENT_SCRIPT_MATCHES = ['https://*.dba.dk/*'];
 
 async function applyThemeToTarget(target, scripting = chrome.scripting) {
   await scripting.removeCSS({
@@ -77,7 +77,7 @@ export async function unregisterThemeContentScripts(scripting = chrome.scripting
 }
 
 export async function syncThemeForTab(tab, enabled, scripting = chrome.scripting) {
-  if (!tab?.id || !isSupportedFinnUrl(tab.url ?? tab.pendingUrl ?? '')) {
+  if (!tab?.id || !isSupportedDbaUrl(tab.url ?? tab.pendingUrl ?? '')) {
     return false;
   }
 

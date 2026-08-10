@@ -80,7 +80,7 @@ test('applyThemeToFrame injects the theme only into the requested frame', async 
   ]);
 });
 
-test('registerThemeContentScripts registers document_start scripts for finn.no', async () => {
+test('registerThemeContentScripts registers document_start scripts for dba.dk', async () => {
   const calls = [];
   const scripting = {
     unregisterContentScripts: async (payload) => {

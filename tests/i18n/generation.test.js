@@ -52,20 +52,20 @@ test('locale generators create extension and store outputs for configured locale
   const norwegianListing = JSON.parse(await readFile('docs/store-locales/no/listing.json', 'utf8'));
   const portugueseListing = JSON.parse(await readFile('docs/store-locales/pt_BR/listing.json', 'utf8'));
 
-  assert.equal(englishMessages.extName.message, 'Nordic Night for FINN.no');
+  assert.equal(englishMessages.extName.message, 'Nordic Night for DBA.dk');
   assert.equal(
     englishMessages.extDescription.description,
     'Chrome Web Store description and manifest description.',
   );
-  assert.equal(norwegianMessages.extName.message, 'Nordic Night for FINN.no');
+  assert.equal(norwegianMessages.extName.message, 'Nordic Night for DBA.dk');
   assert.equal(
     norwegianMessages.statusChecking.description,
     'Shown while the popup checks whether the current page is supported.',
   );
-  assert.equal(portugueseMessages.actionTitle.message, 'Nordic Night for FINN.no');
+  assert.equal(portugueseMessages.actionTitle.message, 'Nordic Night for DBA.dk');
   assert.equal(englishListing.locale, 'en');
   assert.equal(norwegianListing.locale, 'no');
   assert.equal(portugueseListing.locale, 'pt_BR');
-  assert.match(norwegianListing.shortDescription, /FINN/);
-  assert.match(portugueseListing.shortDescription, /FINN/);
+  assert.match(norwegianListing.shortDescription, /DBA/);
+  assert.match(portugueseListing.shortDescription, /DBA/);
 });

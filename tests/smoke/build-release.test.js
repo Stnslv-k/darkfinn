@@ -17,11 +17,11 @@ await buildPages();
 await import('../../scripts/build-release.mjs');
 
 test('release flow keeps runtime zip clean and publication files reproducible', async () => {
-  await access('dist/nordic-night-finn/manifest.json');
-  await access('dist/nordic-night-finn/_locales/en/messages.json');
-  await access('dist/nordic-night-finn/src/popup/popup.html');
-  await access('dist/nordic-night-finn/src/background/service-worker.js');
+  await access('dist/nordic-night-dba/manifest.json');
+  await access('dist/nordic-night-dba/_locales/en/messages.json');
+  await access('dist/nordic-night-dba/src/popup/popup.html');
+  await access('dist/nordic-night-dba/src/background/service-worker.js');
   await access('docs/site/privacy/en/index.html');
-  await assert.rejects(access('dist/nordic-night-finn/docs/store-locales/en/listing.json'));
+  await assert.rejects(access('dist/nordic-night-dba/docs/store-locales/en/listing.json'));
   assert.ok(true);
 });

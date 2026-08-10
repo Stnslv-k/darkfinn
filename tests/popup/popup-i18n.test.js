@@ -62,7 +62,7 @@ test('popup js hydrates static copy and renders localized status text', async ()
     runtime: {
       async sendMessage(message) {
         calls.push(message);
-        return { url: 'https://www.finn.no/', enabled: false };
+        return { url: 'https://www.dba.dk/', enabled: false };
       },
     },
   };

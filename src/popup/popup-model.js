@@ -1,7 +1,7 @@
-import { isSupportedFinnUrl } from '../shared/site-scope.js';
+import { isSupportedDbaUrl } from '../shared/site-scope.js';
 
 export function derivePopupState({ url = '', enabled = false } = {}) {
-  if (!isSupportedFinnUrl(url)) {
+  if (!isSupportedDbaUrl(url)) {
     return {
       checked: false,
       disabled: true,

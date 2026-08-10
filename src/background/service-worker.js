@@ -1,4 +1,4 @@
-import { getFinnScopeKey, isSupportedFinnUrl } from '../shared/site-scope.js';
+import { getDbaScopeKey, isSupportedDbaUrl } from '../shared/site-scope.js';
 import { STORAGE_KEY, readScopeEnabled, writeScopeEnabled } from '../shared/storage.js';
 import {
   registerThemeContentScripts,
@@ -8,12 +8,12 @@ import {
 
 async function getStoredEnabled() {
   const snapshot = await chrome.storage.local.get(STORAGE_KEY);
-  return readScopeEnabled(snapshot, getFinnScopeKey());
+  return readScopeEnabled(snapshot, getDbaScopeKey());
 }
 
 async function setStoredEnabled(enabled) {
   const snapshot = await chrome.storage.local.get(STORAGE_KEY);
-  const nextState = writeScopeEnabled(snapshot, getFinnScopeKey(), enabled);
+  const nextState = writeScopeEnabled(snapshot, getDbaScopeKey(), enabled);
   await chrome.storage.local.set(nextState);
 }
 
@@ -26,9 +26,9 @@ async function getActiveTab() {
   return tab ?? null;
 }
 
-async function getOpenFinnTabs() {
+async function getOpenDbaTabs() {
   const tabs = await chrome.tabs.query({});
-  return tabs.filter((tab) => isSupportedFinnUrl(tab.url ?? tab.pendingUrl ?? ''));
+  return tabs.filter((tab) => isSupportedDbaUrl(tab.url ?? tab.pendingUrl ?? ''));
 }
 
 async function syncDeclarativeThemeRegistration(enabled) {
@@ -40,8 +40,8 @@ async function syncDeclarativeThemeRegistration(enabled) {
   await unregisterThemeContentScripts();
 }
 
-async function syncOpenFinnTabs(enabled) {
-  const tabs = await getOpenFinnTabs();
+async function syncOpenDbaTabs(enabled) {
+  const tabs = await getOpenDbaTabs();
   await Promise.all(tabs.map((tab) => syncThemeForTab(tab, enabled)));
 }
 
@@ -52,7 +52,7 @@ async function buildPopupState() {
 
   return {
     enabled,
-    supported: isSupportedFinnUrl(url),
+    supported: isSupportedDbaUrl(url),
     url,
   };
 }
@@ -68,7 +68,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       const enabled = Boolean(message.enabled);
       await setStoredEnabled(enabled);
       await syncDeclarativeThemeRegistration(enabled);
-      await syncOpenFinnTabs(enabled);
+      await syncOpenDbaTabs(enabled);
       sendResponse(await buildPopupState());
     }
   })();
