@@ -46,6 +46,8 @@ English
 
 ## Screenshots
 
+- `assets/store/dba-home-1280x800.png`
+- `assets/store/dba-search-1280x800.png`
 - `assets/store/store-home-640x400.png`
 - `assets/store/store-search-640x400.png`
 - `assets/store/store-listing-1280x800.png`
