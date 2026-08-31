@@ -125,6 +125,40 @@ export async function buildPages() {
     }
   }
 
+  const dbaPages = {
+    privacy: {
+      body: `<section class="card">${renderParagraphs([
+        'Nordic Night for DBA.dk applies a dark theme to dba.dk.',
+        'The extension does not collect, transmit, sell, or share personal data.',
+        'It stores only a local on and off preference in Chrome extension storage.',
+      ])}</section>`,
+      title: 'Nordic Night for DBA.dk — Privacy Policy',
+    },
+    support: {
+      body: `<section class="card">${renderParagraphs([
+        'For support, use the repository issue tracker or the contact link published with the release.',
+        'The main product experience does not require account login.',
+      ])}</section>`,
+      title: 'Nordic Night for DBA.dk — Support',
+    },
+  };
+
+  for (const [section, page] of Object.entries(dbaPages)) {
+    const targetDir = new URL(`../docs/site/dba/${section}/en/`, import.meta.url);
+    await mkdir(targetDir, { recursive: true });
+    await writeFile(
+      new URL('index.html', targetDir),
+      renderPage(template, {
+        assetPath: '../../..',
+        body: page.body,
+        description: siteContent.siteDescription,
+        lang: 'en',
+        lede: siteContent.siteDescription,
+        title: page.title,
+      }),
+    );
+  }
+
   return {
     locales: config.locales,
     root: fileURLToPath(targetRoot),
