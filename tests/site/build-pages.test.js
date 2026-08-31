@@ -22,6 +22,7 @@ test('build-pages creates public privacy and support pages', async () => {
   await access('docs/site/index.html');
   await access('docs/site/privacy/en/index.html');
   await access('docs/site/support/no/index.html');
+  await access('docs/site/dba/index.html');
   await access('docs/site/dba/privacy/en/index.html');
   await access('docs/site/dba/support/en/index.html');
   await access('docs/site/page.css');

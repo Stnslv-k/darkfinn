@@ -159,6 +159,26 @@ export async function buildPages() {
     );
   }
 
+  const dbaRoot = new URL('../docs/site/dba/', import.meta.url);
+  await mkdir(dbaRoot, { recursive: true });
+  await writeFile(
+    new URL('index.html', dbaRoot),
+    renderPage(template, {
+      assetPath: '..',
+      body: `
+        <section class="card">
+          <h2>Nordic Night for DBA.dk</h2>
+          <p>Public information and support for the Nordic Night dark theme extension for dba.dk.</p>
+          ${renderLinks('en')}
+        </section>
+      `,
+      description: 'Public information and support for Nordic Night for DBA.dk.',
+      lang: 'en',
+      lede: 'Nordic Night for DBA.dk',
+      title: 'Nordic Night for DBA.dk',
+    }),
+  );
+
   return {
     locales: config.locales,
     root: fileURLToPath(targetRoot),
